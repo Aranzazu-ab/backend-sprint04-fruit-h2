@@ -33,7 +33,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(FruitNotFoundException.class)
     public ResponseEntity<Map<String, Object>> handleFruitNotFound(FruitNotFoundException ex) {
         Map<String, Object> response = new HashMap<>();
-        response.put("status", HttpStatus.NOT_FOUND.value()); // 404
+        response.put("status", HttpStatus.NOT_FOUND.value());
         response.put("message", ex.getMessage());
 
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
